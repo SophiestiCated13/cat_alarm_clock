@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "driver/gpio.h"
-#include <driver/i2c_master.h>
 #include "driver/ledc.h"
 #include <esp_log.h>
 #include "esp_attr.h"
@@ -12,6 +11,7 @@
 #include "portmacro.h"
 #include "soc/gpio_num.h"
 #include "cat20.h"
+#include "ds3231.h"
 
 
 #include <u8g2.h>
@@ -29,6 +29,10 @@
 #define PRIOR_ON_OFF_OLED 4
 
 #define BUZZER_GPIO GPIO_NUM_25
+
+#define CLOCK_SDA GPIO_NUM_21
+#define CLOCK_SCL GPIO_NUM_22
+
 
 static TaskHandle_t oled_on_off_handle = NULL;
 static u8g2_t data;
@@ -123,6 +127,27 @@ static void button_init(void){
 
 void app_main(void)
 {
+    ESP_ERROR_CHECK(i2cdev_init());
+    i2c_dev_t dev = { 0 };
+    ESP_ERROR_CHECK(ds3231_init_desc(&dev, 0, CLOCK_SDA, CLOCK_SCL));
+    #if 0
+    struct tm t = {
+        .tm_year = 126,
+        .tm_mon  = 10,
+        .tm_mday = 28,
+        .tm_hour = 17,
+        .tm_min  = 00,
+        .tm_sec  = 0,
+        .tm_wday = 6
+    };
+    ESP_ERROR_CHECK(ds3231_set_time(&dev, &t));
+    #endif
+
+    struct tm now;
+    ESP_ERROR_CHECK(ds3231_get_time(&dev, &now));
+    printf("%04d-%02d-%02d %02d:%02d:%02d\n", now.tm_year + 1900,
+       now.tm_mon + 1, now.tm_mday, now.tm_hour, now.tm_min, now.tm_sec);
+
     buzzer_init();
     u8g2_esp32_hal_t oled_hal = U8G2_ESP32_HAL_DEFAULT;
     oled_hal.bus.spi.clk   = OLED_CLK;

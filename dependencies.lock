@@ -1,0 +1,29 @@
+dependencies:
+  esp-idf-lib/ds3231:
+    component_hash: caf0d17becba33e5bfc3c2954f47e067851394c6e775ec3734e6b3a63ef2504d
+    dependencies:
+    - name: esp-idf-lib/i2cdev
+      registry_url: https://components.espressif.com
+      require: private
+      version: '*'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.1.9
+  esp-idf-lib/i2cdev:
+    component_hash: a8233c99728eaff9fb99ec0e51fa5dbc8baaa2ca268e73a5239a07846e90066d
+    dependencies: []
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 2.3.0
+  idf:
+    source:
+      type: idf
+    version: 6.0.0
+direct_dependencies:
+- esp-idf-lib/ds3231
+- idf
+manifest_hash: b25982d576f9150dc769aaab1e7ecaf221eb6d89e65b5cab3aea8a087fbacf34
+target: esp32
+version: 3.0.0
